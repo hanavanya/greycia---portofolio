@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greycia (@greycia.journey) — KOL Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --text: #1E1C1A;
+      --muted: #6A635C;
+      --accent: #B85D3B;
+      --accent-soft: #F6EBE6;
+      --border: #EAE4DC;
+      --shadow: 0 10px 30px rgba(30, 28, 26, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* Profile Header Card */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 36px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .handle {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .bio {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Stats Pills */
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .stat-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 24px;
+      min-width: 175px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Contact Buttons */
+    .contact-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Filter Tabs */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    /* Portfolio Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(30, 28, 26, 0.08);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .cat-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .cat-place {
+      background: #EBF3F0;
+      color: #2B6A53;
+    }
+
+    .cat-foodie {
+      background: #FDF1E8;
+      color: #B85D3B;
+    }
+
+    .card-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .reel-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .reel-link:hover {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header Profil -->
+    <header class="hero-card">
+      <span class="badge">KOL & Content Creator Portfolio</span>
+      <h1>Greycia</h1>
+      <p class="handle">@greycia.journey</p>
+      <p class="bio">
+        Kreator konten yang berfokus pada eksplorasi destinasi menarik (<em>place to go</em>), rekomendasi tempat nongkrong, serta ulasan kuliner (<em>foodie</em>) dengan penyampaian visual estetis dan storytelling autentik.
+      </p>
+
+      <div class="stats-row">
+        <div class="stat-pill">
+          <div class="stat-label">Followers Aktif</div>
+          <div class="stat-value">1,8K</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">Rata-rata Views Reels</div>
+          <div class="stat-value">700 – 1,5K</div>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <a href="mailto:greycia98@gmail.com" class="btn btn-primary">Email: greycia98@gmail.com</a>
+        <button type="button" class="btn" onclick="copyEmail()">Salin Email</button>
+        <a href="https://www.instagram.com/greycia.journey/" target="_blank" rel="noopener noreferrer" class="btn">DM Instagram</a>
+        <a href="https://www.threads.net/@greycia.journey" target="_blank" rel="noopener noreferrer" class="btn">Threads @greycia.journey</a>
+      </div>
+    </header>
+
+    <!-- Filter & Daftar Portofolio -->
+    <div class="toolbar">
+      <h2 class="section-title">Selected Brand Collaborations</h2>
+      <div class="filter-group">
+        <button class="filter-btn active" onclick="filterCards('all', this)">Semua (11)</button>
+        <button class="filter-btn" onclick="filterCards('place', this)">Place to Go (6)</button>
+        <button class="filter-btn" onclick="filterCards('foodie', this)">Foodie & Kuliner (5)</button>
+      </div>
+    </div>
+
+    <main class="grid" id="portfolioGrid">
+      <!-- Place to Go -->
+      <article class="card" data-category="place">
+        <div>
+          <div class="card-top">
+            <span class="cat-tag cat-place">Place to Go</span>
+            <span class="card-num">#01</span>
+          </div>
+          <h3 class="card-title">Place to Go Collaboration #1</h3>
+          <p class="card-desc">Instagram Reels — Eksplorasi suasana tempat, spot foto, dan pengalaman berkunjung.</p>
+        </div>
+        <a href="https://www.instagram.com/reel/Dftx74MxXUK/" target="_blank" rel="noopener noreferrer" class="reel-link">Lihat Instagram Reels &rarr;</a>
+      </article>
+
+      <article class="card" data-category="place">
+        <div>
+          <div class="card-top">
+            <span class="cat-tag cat-place">Place to Go</span>
+            <span class="card-num">#02</span>
+          </div>
+          <h3 class="card-title">Place to Go Collaboration #2</h3>
+          <p class="card-desc">Instagram Reels — Rekomendasi destinasi hangout dan daya tarik utama lokasi.</p>
+        </div>
+        <a href="https://www.instagram.com/reel/DfZhp7PSyYl/" target="_blank" rel="noopener noreferrer" class="reel-link">Lihat Instagram Reels &rarr;</a>
+      </article>
+
+      <article class="card" data-category="place">
+        <div>
+          <div class="card-top">
+            <span class="cat-tag cat-place">Place to Go</span>
+            <span class="card-num">#03</span>
+          </div>
+          <h3 class="card-title">Place to Go Collaboration #3</h3>
+          <p class="card-desc">Instagram Reels — Review fasilitas, kenyamanan tempat, dan informasi kunjungan.</p>
+        </div>
+        <a href="https://www.instagram.com/reel/DcJHuf1pdGQ/" target="_blank" rel="noopener noreferrer" class="reel-link">Lihat Instagram Reels &rarr;</a>
+      </article>
+
+      <article class="card" data-category="place">
+        <div>
+          <div class="card-top">
+            <span class="cat-tag cat-place">Place to Go</span>
+            <span class="card-num">#04</span>
+          </div>
+          <h3 class="card-title">Place to Go Collaboration #4</h3>
+          <p class="card-desc">Instagram Reels — Sorotan hidden gem dan suasana estetis untuk audiens.</p>
+        </div>
+        <a href="https://www.instagram.com/reel/Da8BPCUR4jv/" target="_blank" rel="noopener noreferrer" class="reel-link">Lihat Instagram Reels &rarr;</a>
+      </article>
+
+      <article class="card" data-category="place">
+        <div>
+          <div class="card-top">
+            <span class="cat-tag cat-place">Place to Go</span>
+            <span class="card-num">#05</span>
+          </div>
+          <h3 class="card-title">Place to Go Collaboration #5</h3>
+          <p class="card-desc">Instagram Reels — Mini vlog aktivitas dan pengalaman seru selama di lokasi.</p>
+        </div>
+        <a href="https://www.instagram.com/reel/DUOACrPEQY3/" target="_blank" rel="noopener noreferrer" class="reel-link">Lihat Instagram Reels &rarr;</a>
+      </article>
+
+      <article class="card" data-category="place">
+        <div>
+          <div class="card-top">
+            <span class="cat-tag cat-place">Place to Go</span>
+            <span class="card-num">#06</span>
+          </div>
+          <h3 class="card-title">Place to Go Collaboration #6</h3>
+          <p class="card-desc">Instagram Reels — Panduan singkat lokasi, jam operasional, dan suasana tempat.</p>
+        </div>
+        <a href="https://www.instagram.com/reel/DTezscHkRsf/" target="_blank" rel="noopener noreferrer" class="reel-link">Lihat Instagram Reels &rarr;</a>
+      </article>
+
+      <!-- Foodie & Kuliner -->
+      <article class="card" data-category="foodie">
+        <div>
+          <div class="card-top">
+            <span class="cat-tag cat-foodie">Foodie & Kuliner</span>
+            <span class="card-num">#01</span>
+          </div>
+          <h3 class="card-title">Foodie Collaboration #1</h3>
+          <p class="card-desc">Instagram Reels — Ulasan jujur menu andalan, cita rasa, dan penyajian makanan.</p>
+        </div>
+        <a href="https://www.instagram.com/reel/DdzGsVOSVDr/" target="_blank" rel="noopener noreferrer" class="reel-link">Lihat Instagram Reels &rarr;</a>
+      </article>
+
+      <article class="card" data-category="foodie">
+        <div>
+          <div class="card-top">
+            <span class="cat-tag cat-foodie">Foodie & Kuliner</span>
+            <span class="card-num">#02</span>
+          </div>
+          <h3 class="card-title">Foodie Collaboration #2</h3>
+          <p class="card-desc">Instagram Reels — Food vlog rekomendasi menu favorit dan suasana bersantap.</p>
+        </div>
+        <a href="https://www.instagram.com/reel/DZ6dZUuxulV/" target="_blank" rel="noopener noreferrer" class="reel-link">Lihat Instagram Reels &rarr;</a>
+      </article>
+
+      <article class="card" data-category="foodie">
+        <div>
+          <div class="card-top">
+            <span class="cat-tag cat-foodie">Foodie & Kuliner</span>
+            <span class="card-num">#03</span>
+          </div>
+          <h3 class="card-title">Foodie Collaboration #3</h3>
+          <p class="card-desc">Instagram Reels — Highlight menu terbaru dan pengalaman kuliner di tempat.</p>
+        </div>
+        <a href="https://www.instagram.com/reel/DTC1vMAEfM4/" target="_blank" rel="noopener noreferrer" class="reel-link">Lihat Instagram Reels &rarr;</a>
+      </article>
+
+      <article class="card" data-category="foodie">
+        <div>
+          <div class="card-top">
+            <span class="cat-tag cat-foodie">Foodie & Kuliner</span>
+            <span class="card-num">#04</span>
+          </div>
+          <h3 class="card-title">Foodie Collaboration #4</h3>
+          <p class="card-desc">Instagram Reels — Visual close-up hidangan dan ulasan detail tekstur & rasa.</p>
+        </div>
+        <a href="https://www.instagram.com/reel/DSUtASqEXlM/" target="_blank" rel="noopener noreferrer" class="reel-link">Lihat Instagram Reels &rarr;</a>
+      </article>
+
+      <article class="card" data-category="foodie">
+        <div>
+          <div class="card-top">
+            <span class="cat-tag cat-foodie">Foodie & Kuliner</span>
+            <span class="card-num">#05</span>
+          </div>
+          <h3 class="card-title">Foodie Collaboration #5</h3>
+          <p class="card-desc">Instagram Reels — Rekomendasi kuliner wajib coba beserta info lokasi dan harga.</p>
+        </div>
+        <a href="https://www.instagram.com/reel/DPjB0J7EYxf/" target="_blank" rel="noopener noreferrer" class="reel-link">Lihat Instagram Reels &rarr;</a>
+      </article>
+    </main>
+  </div>
+
+  <div id="toast" class="toast">Email greycia98@gmail.com berhasil disalin!</div>
+
+  <script>
+    function filterCards(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText('greycia98@gmail.com');
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+  </script>
+</body>
+</html>
